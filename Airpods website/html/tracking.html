@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Track Your Order</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/header.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fff;
+      color: #191919;
+      padding: 60px;
+      margin: 0;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 40px;
+    }
+
+    .label {
+      font-weight: 600;
+      font-size: 1rem;
+      text-transform: lowercase;
+    }
+
+    .order-id {
+      font-size: 1.1rem;
+      margin-top: 12px;
+    }
+
+    .tracker-box {
+      border: 1.5px solid #ccc;
+      border-radius: 10px;
+      padding: 25px;
+      margin-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .step {
+      text-align: center;
+      flex: 1;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      width: 100%;
+      height: 2px;
+      background: #2979FF;
+      z-index: 0;
+    }
+
+    .check {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #2979FF;
+      border-radius: 4px;
+      display: inline-block;
+      position: relative;
+      background: #fff;
+      z-index: 1;
+    }
+
+    .checked {
+      background: #2979FF;
+      position: relative;
+    }
+
+    .checked::after {
+      content: '✔';
+      color: white;
+      font-size: 12px;
+      position: absolute;
+      top: -1px;
+      left: 2px;
+    }
+
+    .step h4 {
+      margin-top: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: #333;
+      margin: 6px 0 0;
+      line-height: 1.4;
+    }
+
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+  <div class="logo-container">
+    <img src="images/logo.png" alt="AirPad Logo" class="logo-img">
+    <span id="airnew-txt" class="logo-text">Airnew</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="blog.html">Blogs</a></li>
+    <li><a href="contact.html">Contact us</a></li>
+    <li><a href="about.html">About us</a></li>
+  </ul>
+
+  <div class="nav-icons">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search">
+      <button id="searchBtn"><span class="material-icons">search</span></button>
+    </div>
+    <img src="images/profile.png" alt="Profile" id="profileIcon" class="icon">
+    <a href="wishlist.html"><span class="material-icons" title="Wishlist">favorite_border</span></a>
+    <a href="cart.html"><span class="material-icons" title="Cart">shopping_cart</span></a>
+    <span class="material-icons" id="bellIcon" title="Notifications">notifications</span>
+  </div>
+
+  <button class="hamburger" id="hamburgerBtn">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+</nav>
+
+<!-- Profile Overlay -->
+<div id="profileOverlay" class="overlay">
+  <h3>My Accounts</h3>
+  <a href="account.html">Account Information</a>
+  <a href="order.html">My Orders</a>
+  <a href="tracking.html">Tracking</a>
+  <a href="password.html">Password Manager</a>
+  <a href="logout.html">Logout</a>
+</div>
+
+<!-- Notifications Overlay -->
+<div id="bellOverlay" class="overlay">
+  <h3>Notifications</h3>
+  <ul>
+    <li>🔥 Big Offer: Grab your AirPad today!</li>
+    <li>🛍️ Your cart is waiting.</li>
+    <li>⏰ Hurry! Limited-time deal.</li>
+  </ul>
+</div>
+
+<!-- Search Result Popup -->
+<div id="searchResults" class="search-results"></div>
+  <h2>Track Your Order</h2>
+
+  <div class="label">order status</div>
+  <div class="order-id">Order Id: SJKD456FH</div>
+
+  <div class="tracker-box">
+    <div class="step">
+      <span class="check checked"></span>
+      <h4>Order Placed</h4>
+      <p>28 June 2025<br>11 AM</p>
+    </div>
+
+    <div class="step">
+      <span class="check checked"></span>
+      <h4>Accepted</h4>
+      <p>28 June 2025<br>11:15 AM</p>
+    </div>
+
+    <div class="step">
+      <span class="check"></span>
+      <h4>In Progress</h4>
+      <p>Expected<br>28 June 2025</p>
+    </div>
+
+    <div class="step">
+      <span class="check"></span>
+      <h4>On The Way</h4>
+      <p>Expected<br>28 June 2025</p>
+    </div>
+
+    <div class="step">
+      <span class="check"></span>
+      <h4>Delivered</h4>
+      <p>Expected<br>28 June 2025</p>
+    </div>
+  </div>
+<footer class="footer-section">
+    <div class="footer-main">
+      <div class="footer-logo-col">
+        <img src="images/logo.png" alt="Logo" class="footer-logo-img">
+       <span id="airnew-txt" class="logo-text">Airnew</span>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Customer service</span>
+          <span>My Account</span>
+          <span>Checkup</span>
+          <span>FAQ</span>
+          <span>Return</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Company</span>
+          <span>About us</span>
+          <span>Blogs</span>
+          <span>Contact us</span>
+          <span>policy</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Our information</span>
+          <span>Privacy</span>
+          <span>Terms & Condition</span>
+          <span>Customer Feed back</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-right-info">
+          <span>Mobile: 123-456-789</span>
+          <span>Email_Airnew@gmail.com</span>
+          <span>Address : 12,,north city-001</span>
+          <div class="footer-icons">
+            <a href="https://wa.me/123456789" target="_blank" class="footer-icon"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://facebook.com" target="_blank" class="footer-icon"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com" target="_blank" class="footer-icon"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 airnew. co. All rights reserved.
+    </div>
+    <div class="footer-bottom-policy">
+      <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

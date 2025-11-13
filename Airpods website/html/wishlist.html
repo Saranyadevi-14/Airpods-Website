@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Wishlist</title>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/header.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap');
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f6f6f9;
+      margin: 0;
+      padding: 0;
+    }
+    h2 {
+      text-align: center;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #171717;
+      margin: 38px 0 22px 0;
+      letter-spacing: 1px;
+    }
+    .wishlist-table-box {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(41,121,255,0.06);
+      padding: 16px 24px 35px 24px;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 15px;
+      font-size: 1.15rem;
+    }
+    th, td {
+      text-align: center;
+      padding: 16px 8px;
+      vertical-align: middle;
+    }
+    thead th {
+      font-weight: 600;
+      font-size: 1.27rem;
+      color: #161616;
+      background: #f6f6f9;
+    }
+    tbody tr {
+      background: #fff;
+      border-radius: 11px;
+      box-shadow: 0 2px 10px rgba(27,46,106,0.08);
+    }
+    td img {
+      width: 85px;
+      height: 85px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: #f7f7fa;
+      border: none;
+      box-shadow: none;
+    }
+    .wishlist-title {
+      color: #171717;
+      font-size: 1.12rem;
+      font-weight: 500;
+    }
+    .wishlist-price {
+      color: #13b524;
+      font-weight: 600;
+    }
+    .wishlist-action {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+    }
+    .add-cart-btn {
+      padding: 10px 34px;
+      background: #2979FF;
+      color: #fff;
+      border: none;
+      border-radius: 26px;
+      font-weight: 600;
+      font-size: 1.13rem;
+      box-shadow: 0 2px 12px rgba(41,121,255,0.14);
+      cursor: pointer;
+      transition: background 0.17s;
+    }
+    .add-cart-btn:hover {
+      background: #135bcd;
+    }
+    .remove-btn {
+      color: #F25734;
+      background: none;
+      border: none;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 1px;
+      font-size: 1rem;
+      margin-top: 8px;
+      transition: color 0.17s;
+    }
+    .remove-btn:hover { color: #bd2e00; }
+    @media (max-width: 800px) {
+      .wishlist-table-box { padding: 8px 2vw; }
+      th, td { padding: 8px; }
+      td img { width: 58px; height: 58px;}
+      .add-cart-btn { padding: 7px 18px; font-size: 1rem;}
+    }
+    @media (max-width: 600px) {
+      table, thead, tbody, th, td, tr { display: block; }
+      thead { display: none; }
+      td { border-bottom: 1px solid #ececec; padding: 13px 2vw; }
+      .wishlist-table-box { padding: 2vw;}
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+  <div class="logo-container">
+    <img src="images/logo.png" alt="AirPad Logo" class="logo-img">
+    <span id="airnew-txt" class="logo-text">Airnew</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="blog.html">Blogs</a></li>
+    <li><a href="contact.html">Contact us</a></li>
+    <li><a href="about.html">About us</a></li>
+  </ul>
+
+  <div class="nav-icons">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search">
+      <button id="searchBtn"><span class="material-icons">search</span></button>
+    </div>
+    <img src="images/profile.png" alt="Profile" id="profileIcon" class="icon">
+    <a href="wishlist.html"><span class="material-icons" title="Wishlist">favorite_border</span></a>
+    <a href="cart.html"><span class="material-icons" title="Cart">shopping_cart</span></a>
+    <span class="material-icons" id="bellIcon" title="Notifications">notifications</span>
+  </div>
+
+  <button class="hamburger" id="hamburgerBtn">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+</nav>
+
+<!-- Profile Overlay -->
+<div id="profileOverlay" class="overlay">
+  <h3>My Accounts</h3>
+  <a href="account.html">Account Information</a>
+  <a href="order.html">My Orders</a>
+  <a href="tracking.html">Tracking</a>
+  <a href="password.html">Password Manager</a>
+  <a href="logout.html">Logout</a>
+</div>
+
+<!-- Notifications Overlay -->
+<div id="bellOverlay" class="overlay">
+  <h3>Notifications</h3>
+  <ul>
+    <li>🔥 Big Offer: Grab your AirPad today!</li>
+    <li>🛍️ Your cart is waiting.</li>
+    <li>⏰ Hurry! Limited-time deal.</li>
+  </ul>
+</div>
+
+<!-- Search Result Popup -->
+<div id="searchResults" class="search-results"></div>
+  <h2>My Wishlist</h2>
+  <div class="wishlist-table-box">
+    <table id="wishlist-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Names</th>
+          <th>Price</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="wishlist-items">
+      </tbody>
+    </table>
+  </div>
+  <footer class="footer-section">
+    <div class="footer-main">
+      <div class="footer-logo-col">
+        <img src="images/logo.png" alt="Logo" class="footer-logo-img">
+       <span id="airnew-txt" class="logo-text">Airnew</span>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Customer service</span>
+          <span>My Account</span>
+          <span>Checkup</span>
+          <span>FAQ</span>
+          <span>Return</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Company</span>
+          <span>About us</span>
+          <span>Blogs</span>
+          <span>Contact us</span>
+          <span>policy</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Our information</span>
+          <span>Privacy</span>
+          <span>Terms & Condition</span>
+          <span>Customer Feed back</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-right-info">
+          <span>Mobile: 123-456-789</span>
+          <span>Email_Airnew@gmail.com</span>
+          <span>Address : 12,,north city-001</span>
+          <div class="footer-icons">
+            <a href="https://wa.me/123456789" target="_blank" class="footer-icon"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://facebook.com" target="_blank" class="footer-icon"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com" target="_blank" class="footer-icon"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 airnew. co. All rights reserved.
+    </div>
+    <div class="footer-bottom-policy">
+      <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+<script>
+const PRODUCTS = [
+  {id: "1", title: "Airpad Pro", price:"$29", img: "images/pop1.png"},
+  {id: "2", title: "Airpad Max", price: "$35", img: "images/pop2.png"},
+  {id: "3", title: "Airpad 3rd Generation", price: "$43", img: "images/pop3.png"},
+  {id: "4", title: "Airpad Lite", price: "$19", img: "images/pop4.png"}
+];
+function getArr(name) {
+  return JSON.parse(localStorage.getItem(name) || "[]");
+}
+function setArr(name, arr) {
+  localStorage.setItem(name, JSON.stringify(arr));
+}
+function addToArr(name, id) {
+  let arr = getArr(name);
+  if (!arr.includes(id)) arr.push(id);
+  setArr(name, arr);
+}
+function renderWishlist(){
+  let arr = getArr('wishlist');
+  const box = document.getElementById("wishlist-items");
+  if (!arr.length) { box.innerHTML = `<tr><td colspan="4" style="text-align:center;color:#aaa;">No items in wishlist.</td></tr>`; return; }
+  box.innerHTML = arr.map(id=>{
+    let prod = PRODUCTS.find(x=>x.id===id);
+    if(!prod) return "";
+    return `
+      <tr>
+        <td><img src="${prod.img}" alt="${prod.title}"></td>
+        <td class="wishlist-title">${prod.title}</td>
+        <td class="wishlist-price">${prod.price}</td>
+        <td class="wishlist-action">
+          <button class="add-cart-btn" onclick="addToCart('${prod.id}')">Add to Cart</button>
+          <button class="remove-btn" onclick="removeItem('${prod.id}')">Clear Wishlist</button>
+        </td>
+      </tr>`;
+  }).join('');
+}
+function removeItem(id){
+  let arr = getArr('wishlist');
+  setArr('wishlist', arr.filter(x=>x!==id));
+  renderWishlist();
+}
+function addToCart(id){
+  addToArr('cart', id);
+  window.location.href = 'cart.html'; // Or just show a message if you don't want to redirect
+}
+renderWishlist();
+</script>
+<script src="js/script.js"></script>
+</body>
+</html>

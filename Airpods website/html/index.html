@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Navbar - Airnew</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="logo-container">
+    <img src="images/logo.png" alt="AirPad Logo" class="logo-img">
+    <span id="airnew-txt" class="logo-text">Airnew</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="blog.html">Blogs</a></li>
+    <li><a href="contact.html">Contact us</a></li>
+    <li><a href="about.html">About us</a></li>
+  </ul>
+
+  <div class="nav-icons">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search">
+      <button id="searchBtn"><span class="material-icons">search</span></button>
+    </div>
+    <img src="images/profile.png" alt="Profile" id="profileIcon" class="icon">
+    <span class="material-icons" title="Wishlist">favorite_border</span>
+    <span class="material-icons" title="Cart">shopping_cart</span>
+    <span class="material-icons" id="bellIcon" title="Notifications">notifications</span>
+  </div>
+
+  <button class="hamburger" id="hamburgerBtn">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+</nav>
+
+<!-- Profile Overlay -->
+<div id="profileOverlay" class="overlay">
+  <h3>My Accounts</h3>
+  <a href="account.html">Account Information</a>
+  <a href="order.html">My Orders</a>
+  <a href="tracking.html">Tracking</a>
+  <a href="password.html">Password Manager</a>
+  <a href="logout.html">Logout</a>
+</div>
+
+<!-- Notifications Overlay -->
+<div id="bellOverlay" class="overlay">
+  <h3>Notifications</h3>
+  <ul>
+    <li>🔥 Big Offer: Grab your AirPad today!</li>
+    <li>🛍️ Your cart is waiting.</li>
+    <li>⏰ Hurry! Limited-time deal.</li>
+  </ul>
+</div>
+
+<!-- Search Result Popup -->
+<div id="searchResults" class="search-results"></div>
+<!-- Main Banner Section -->
+<section class="main-banner">
+  <div class="left-content">
+    <h1 class="main-title">Magic like you’ve never heard</h1>
+    <p class="main-desc">
+      AirPods deliver an effortless wireless experience, rich high-quality sound, and magical setup — all in a lightweight, in-ear design.
+    </p>
+    <div class="main-actions">
+      <a href="products.html" class="main-btn">Explore now</a>
+      <a href="about.html" class="main-enquiry">Enquiry</a>
+    </div>
+    <div class="avatar-list">
+      <img src="images/user1.png" alt="user1" class="avatar-img">
+      <img src="images/profile.png" alt="user2" class="avatar-img">
+      <img src="images/user3.jpeg" alt="user3" class="avatar-img">
+      <img src="images/user2.jpeg" alt="user4" class="avatar-img">
+      <div class="avatar-plus">
+        <span>+</span>
+      </div>
+    </div>
+  </div>
+  <div class="right-content">
+    <img src="images/hero.png" alt="Headphones" class="main-image">
+  </div>
+</section>
+<section class="choose-us">
+  <h2 class="choose-us-title">Why Choose Us</h2>
+  <div class="choose-us-row">
+    <div class="choose-us-item">
+      <div class="choose-us-icon">
+        <img src="images/why1.png" alt="High Quality Products">
+      </div>
+      <div class="choose-us-label">High Quality Products</div>
+    </div>
+    <div class="choose-us-item">
+      <div class="choose-us-icon">
+        <img src="images/why2.png" alt="Trusted Platform">
+      </div>
+      <div class="choose-us-label">Trusted Platform</div>
+    </div>
+    <div class="choose-us-item">
+      <div class="choose-us-icon">
+        <img src="images/why3.png" alt="Fast & Reliable Delivery">
+      </div>
+      <div class="choose-us-label">Fast & Reliable Delivery</div>
+    </div>
+    <div class="choose-us-item">
+      <div class="choose-us-icon">
+        <img src="images/why4.png" alt="Easy & Secure Payments">
+      </div>
+      <div class="choose-us-label">Easy & Secure Payments</div>
+    </div>
+  </div>
+</section>
+<section class="popular-section">
+  <h2 class="popular-title">Popular collections</h2>
+  <div class="popular-row-scroll">
+    <div class="popular-cards-container" id="popCardsScroll">
+      <!-- Card 1 -->
+      <div class="pop-card" data-id="1">
+        <div class="card-offer">
+          <span class="offer-label">25% Big Offer Coming Soon</span>
+          <span class="material-icons wish-btn" title="Wishlist">&#10084;</span>
+        </div>
+        <div class="card-title">Airpad Pro</div>
+        <img src="images/pop1.png" alt="Airpad Pro" class="card-img">
+        <div class="card-price">$29</div>
+        <div class="card-row">
+          <span class="material-icons cart-btn" title="Add to Cart">shopping_cart</span>
+          <button class="buy-btn">Buy Now</button>
+          <div class="card-avatars">
+            <img src="images/profile.png">
+            <img src="images/user1.png">
+            <img src="images/user2.jpeg">
+            <img src="images/user3.jpeg">
+          </div>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="pop-card" data-id="2">
+        <div class="card-offer">
+          <span class="offer-label">25% Big Offer Coming Soon</span>
+          <span class="material-icons wish-btn" title="Wishlist">&#10084;</span>
+        </div>
+        <div class="card-title">Airpad Max</div>
+        <img src="images/pop2.png" alt="Airpad Max" class="card-img">
+        <div class="card-price">$35</div>
+        <div class="card-row">
+          <span class="material-icons cart-btn" title="Add to Cart">shopping_cart</span>
+          <button class="buy-btn">Buy Now</button>
+          <div class="card-avatars">
+            <img src="images/profile.png">
+            <img src="images/user1.png">
+            <img src="images/user2.jpeg">
+            <img src="images/user3.jpeg">
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="pop-card" data-id="3">
+        <div class="card-offer">
+          <span class="offer-label">25% Big Offer Coming Soon</span>
+          <span class="material-icons wish-btn" title="Wishlist">&#10084;</span>
+        </div>
+        <div class="card-title">Airpad 3rd Generation</div>
+        <img src="images/pop3.png" alt="Airpad 3rd Generation" class="card-img">
+        <div class="card-price">$43</div>
+        <div class="card-row">
+          <span class="material-icons cart-btn" title="Add to Cart">shopping_cart</span>
+          <button class="buy-btn">Buy Now</button>
+          <div class="card-avatars">
+            <img src="images/profile.png">
+            <img src="images/user1.png">
+            <img src="images/user2.jpeg">
+            <img src="images/user3.jpeg">
+          </div>
+        </div>
+      </div>
+      <!-- Card 4 (add more as desired) -->
+      <div class="pop-card" data-id="4">
+        <div class="card-offer">
+          <span class="offer-label">25% Big Offer Coming Soon</span>
+          <span class="material-icons wish-btn" title="Wishlist">&#10084;</span>
+        </div>
+        <div class="card-title">Airpad Lite</div>
+        <img src="images/pop4.png" alt="Airpad Lite" class="card-img">
+        <div class="card-price">$19</div>
+        <div class="card-row">
+          <span class="material-icons cart-btn" title="Add to Cart">shopping_cart</span>
+          <button class="buy-btn">Buy Now</button>
+          <div class="card-avatars">
+            <img src="images/profile.png">
+            <img src="images/user1.png">
+            <img src="images/user2.jpeg">
+            <img src="images/user3.jpeg">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ <section class="special-offer-section">
+    <div class="special-offer-title">
+      Special offer & discounts
+    </div>
+    <div class="special-offer-highlight">
+      25% The Big Offer Arrival Coming Soon
+    </div>
+    <div class="special-offer-desc">
+      Grab your exclusive deals on our Airdrop platform today! Enjoy massive discounts, exciting rewards, and secure transactions – all designed to give you the best value. Don’t miss out on this golden chance to save big while experiencing fast, easy, and reliable service.
+    </div>
+  </section>
+   <div class="faq-box">
+    <div class="faq-item">
+      <div class="faq-question">
+        1. What is an Airdrop?
+        <span class="faq-arrow">&#x25BC;</span>
+      </div>
+      <div class="faq-answer">
+        An airdrop is a promotional event where free tokens, coins, or rewards are distributed to users as part of a project’s marketing or growth strategy.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">
+        2. How can I participate in the airdrop?
+        <span class="faq-arrow">&#x25BC;</span>
+      </div>
+      <div class="faq-answer">
+        Simply sign up on our website, complete the required steps (such as verifying your wallet or sharing on social media), and claim your free rewards.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">
+        3. How long does delivery take?
+        <span class="faq-arrow">&#x25BC;</span>
+      </div>
+      <div class="faq-answer">
+        Delivery times vary depending on your location and the product. Standard shipping usually takes 3–7 business days, while express shipping is available for 1–3 day delivery. Custom/personalized items may take an extra 1–2 days for processing.
+      </div>
+    </div>
+  </div>
+<footer class="footer-section">
+    <div class="footer-main">
+      <div class="footer-logo-col">
+        <img src="images/logo.png" alt="Logo" class="footer-logo-img">
+       <span id="airnew-txt" class="logo-text">Airnew</span>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Customer service</span>
+          <span>My Account</span>
+          <span>Checkup</span>
+          <span>FAQ</span>
+          <span>Return</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Company</span>
+          <span>About us</span>
+          <span>Blogs</span>
+          <span>Contact us</span>
+          <span>policy</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Our information</span>
+          <span>Privacy</span>
+          <span>Terms & Condition</span>
+          <span>Customer Feed back</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-right-info">
+          <span>Mobile: 123-456-789</span>
+          <span>Email_Airnew@gmail.com</span>
+          <span>Address : 12,,north city-001</span>
+          <div class="footer-icons">
+            <a href="https://wa.me/123456789" target="_blank" class="footer-icon"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://facebook.com" target="_blank" class="footer-icon"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com" target="_blank" class="footer-icon"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 airnew. co. All rights reserved.
+    </div>
+    <div class="footer-bottom-policy">
+      <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+  <script>
+    document.querySelectorAll('.faq-item').forEach(function(item) {
+      item.onclick = function(e) {
+        // Collapse all except the clicked one
+        document.querySelectorAll('.faq-item').forEach(x => x.classList.add('collapsed'));
+        item.classList.toggle('collapsed');
+      };
+    });
+    // By default, collapse all but first
+    document.querySelectorAll('.faq-item').forEach((x, i) => {
+      x.classList.toggle('collapsed', i !== 0);
+    });
+  </script>
+<script src="js/script.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>

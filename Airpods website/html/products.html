@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Promo + Filter + Cards</title>
+ <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/header.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap');
+
+    body {
+      margin: 0;
+      background: #fff;
+      font-family: 'Poppins', sans-serif;
+    }
+    .promo-image-row {
+      display: flex;
+      border: 2px solid #191919;
+      width: 100%;
+      max-width: 80%;
+      overflow: hidden;
+      background: #fff;
+    }
+    .promo-image {
+      flex: 1;
+      width: 50%;
+      height: 460px;
+      object-fit: cover;
+      display: block;
+    }
+    @media (max-width: 900px) {
+      .promo-image-row { flex-direction: column; }
+      .promo-image { width: 100%; height: 200px; }
+    }
+    .filter-header {
+      font-size: 2.5rem;
+      font-weight: 600;
+      margin-top: 28px;
+      margin-left: 60px;
+      color: #191919;
+      letter-spacing: .03em;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .filter-arrow { font-size: 2.2rem; }
+
+    /* --- FILTER BOX --- */
+    .filter-section-box {
+      background: #2979FF;
+      color: #fff;
+      margin-top: 39px;
+      padding: 52px 0 40px 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 80px;
+      justify-content: center;
+    }
+    .filter-group { min-width: 260px; margin: 0 13px; }
+    .filter-title {
+      font-size: 2rem; font-weight: 700;
+      margin-bottom: 32px; color: #fff;
+    }
+    .filter-option {
+      font-size: 1.5rem;
+      font-weight: 500;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .filter-radio {
+      width: 32px; height: 32px; accent-color: #fff;
+      border: 2.5px solid #fff; margin-right: 17px;
+    }
+    .filter-btn {
+      background: #fff; color: #2979FF;
+      font-size: 1.5rem; font-weight: 600;
+      border: none; border-radius: 16px;
+      padding: 9px 32px; margin-top: 18px;
+      cursor: pointer; float: right;
+      margin-right: 60px; box-shadow: 0 4px 20px #2979ff25;
+      transition: background 0.16s;
+    }
+    .filter-btn:hover { background: #e0edff; }
+
+    /* --- CARD ROWS --- */
+    .popular-row-scroll {
+      display: flex;
+      align-items: flex-start;
+      position: relative;
+      gap: 10px;
+      max-width: 1480px;
+      margin: 40px auto 0 auto;
+    }
+    .popular-cards-container {
+      display: flex;
+      overflow-x: auto;
+      gap: 32px;
+      scroll-behavior: smooth;
+      width: 100%;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .popular-cards-container::-webkit-scrollbar { display: none; }
+
+    /* --- INDIVIDUAL CARD --- */
+    .pop-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(27,46,106,0.09);
+      min-width: 355px; max-width: 355px;
+      padding: 22px 28px 16px 28px;
+      flex-shrink: 0;
+      margin-bottom: 10px;
+      position: relative;
+      transition: box-shadow 0.17s;
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+    }
+    .pop-card:hover { box-shadow: 0 10px 35px rgba(41,121,255,0.15); }
+
+    .card-offer { display: flex; align-items: center; justify-content: space-between; }
+    .offer-label { font-size: 1.15rem; font-weight: 700; color: #191919; }
+    .material-icons.wish-btn {
+      font-size: 34px;
+      color: #2979FF;
+      cursor: pointer;
+      transition: transform .2s;
+    }
+    .material-icons.wish-btn:hover { transform: scale(1.15); }
+    .material-icons.wish-btn.liked { color: #ff0059; }
+
+    .card-title { text-align: center; font-size: 1.20rem; margin: 5px 0; font-weight: 500; letter-spacing: .2px; }
+    .card-img { width: 140px; height: 140px; object-fit: contain; display: block; margin: 0 auto 8px auto; }
+    .card-price { text-align: center; font-size: 1.37rem; font-weight: 600; margin-bottom: 11px; color: #222; }
+
+    .card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* 🛒 FIXED CART ICON STYLE */
+    .cart-btn {
+      font-size: 38px;
+      color: #191919;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      line-height: 1;
+      transition: color .2s, transform .2s;
+    }
+    .cart-btn:hover {
+      color: #2979FF;
+      transform: scale(1.1);
+    }
+
+    .buy-btn {
+      background:#2979FF;
+      color:#fff;
+      border:none;
+      font-size:1.11rem;
+      font-weight:600;
+      padding:6px 24px;
+      border-radius:11px;
+      cursor:pointer;
+      transition:background 0.17s;
+    }
+    .buy-btn:hover { background: #135bcd; }
+
+    .card-avatars {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .card-avatars img {
+      width: 33px;
+      height: 33px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      margin-left: -10px;
+      background: #eee;
+    }
+
+    .no-result { color: #2979FF; font-size: 1.33rem; margin:60px 0; font-weight:600;}
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 900px) {
+      .filter-title {font-size: 1.07rem;}
+      .filter-option {font-size:1rem;}
+      .filter-btn {font-size: 1rem;}
+      .pop-card { min-width:260px;max-width:260px; }
+    }
+    @media (max-width:699px) {
+      .popular-cards-container {gap: 20px;}
+      .pop-card {min-width: 90vw;max-width: 90vw;padding: 18px;}
+      .card-img {width: 55vw;height: 35vw;}
+      .card-row {flex-direction: column; gap:10px;}
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="logo-container">
+    <img src="images/logo.png" alt="AirPad Logo" class="logo-img">
+    <span id="airnew-txt" class="logo-text">Airnew</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html" >Home</a></li>
+    <li><a href="products.html" class="active">Products</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="blog.html">Blogs</a></li>
+    <li><a href="contact.html">Contact us</a></li>
+    <li><a href="about.html">About us</a></li>
+  </ul>
+
+  <div class="nav-icons">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search">
+      <button id="searchBtn"><span class="material-icons">search</span></button>
+    </div>
+    <img src="images/profile.png" alt="Profile" id="profileIcon" class="icon">
+    <a href="wishlist.html"><span class="material-icons" title="Wishlist">favorite_border</span></a>
+    <a href="cart.html"><span class="material-icons" title="Cart">shopping_cart</span></a>
+    <span class="material-icons" id="bellIcon" title="Notifications">notifications</span>
+  </div>
+
+  <button class="hamburger" id="hamburgerBtn">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+</nav>
+
+<!-- Profile Overlay -->
+<div id="profileOverlay" class="overlay">
+  <h3>My Accounts</h3>
+  <a href="account.html">Account Information</a>
+  <a href="order.html">My Orders</a>
+  <a href="tracking.html">Tracking</a>
+  <a href="password.html">Password Manager</a>
+  <a href="logout.html">Logout</a>
+</div>
+
+<!-- Notifications Overlay -->
+<div id="bellOverlay" class="overlay">
+  <h3>Notifications</h3>
+  <ul>
+    <li>🔥 Big Offer: Grab your AirPad today!</li>
+    <li>🛍️ Your cart is waiting.</li>
+    <li>⏰ Hurry! Limited-time deal.</li>
+  </ul>
+</div>
+
+<!-- Search Result Popup -->
+<div id="searchResults" class="search-results"></div>
+  <!-- 🔷 PROMO IMAGES -->
+  <div class="promo-image-row">
+    <img src="images/pro-1.png" alt="Promo Left" class="promo-image">
+    <img src="images/pro-2.png" alt="Promo Right" class="promo-image">
+  </div>
+
+  <!-- 🔷 FILTER HEADER -->
+  <div class="filter-header">
+    Filter section <span class="filter-arrow">&#10095;</span>
+  </div>
+
+  <!-- 🔷 FILTER BOX -->
+  <form id="filterForm">
+    <div class="filter-section-box">
+      <div class="filter-group">
+        <div class="filter-title">Product type</div>
+        <label class="filter-option"><input class="filter-radio" required type="radio" name="type" value="Earband"> Earband</label>
+        <label class="filter-option"><input class="filter-radio" type="radio" name="type" value="Wired airpod"> Wired airpod</label>
+        <label class="filter-option"><input class="filter-radio" type="radio" name="type" value="wireless airpod"> Wireless airpod</label>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Price range</div>
+        <label class="filter-option"><input class="filter-radio" required type="radio" name="price" value="20-30"> $20 - $30</label>
+        <label class="filter-option"><input class="filter-radio" type="radio" name="price" value="30-40"> $30 - $40</label>
+        <label class="filter-option"><input class="filter-radio" type="radio" name="price" value="40-60"> $40 - $60</label>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-title">Choose brand</div>
+        <label class="filter-option"><input class="filter-radio" required type="radio" name="brand" value="Air pad 3rd generation Earband"> Air pad 3rd generation Earband</label>
+        <label class="filter-option"><input class="filter-radio" type="radio" name="brand" value="Airpad Pro Max Wired Band"> Airpad Pro Max Wired Band</label>
+        <label class="filter-option"><input class="filter-radio" type="radio" name="brand" value="Max wireless airpod"> Max wireless airpod</label>
+      </div>
+
+      <button class="filter-btn" type="submit">Submit</button>
+    </div>
+  </form>
+
+  <!--  PRODUCT ROWS -->
+  <div class="popular-row-scroll"><div class="popular-cards-container" id="popCardsScroll1"></div></div>
+  <div class="popular-row-scroll"><div class="popular-cards-container" id="popCardsScroll2"></div></div>
+  <div class="popular-row-scroll"><div class="popular-cards-container" id="popCardsScroll3"></div></div>
+
+ <footer class="footer-section">
+    <div class="footer-main">
+      <div class="footer-logo-col">
+        <img src="images/logo.png" alt="Logo" class="footer-logo-img">
+       <span id="airnew-txt" class="logo-text">Airnew</span>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Customer service</span>
+          <span>My Account</span>
+          <span>Checkup</span>
+          <span>FAQ</span>
+          <span>Return</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Company</span>
+          <span>About us</span>
+          <span>Blogs</span>
+          <span>Contact us</span>
+          <span>policy</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Our information</span>
+          <span>Privacy</span>
+          <span>Terms & Condition</span>
+          <span>Customer Feed back</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-right-info">
+          <span>Mobile: 123-456-789</span>
+          <span>Email_Airnew@gmail.com</span>
+          <span>Address : 12,,north city-001</span>
+          <div class="footer-icons">
+            <a href="https://wa.me/123456789" target="_blank" class="footer-icon"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://facebook.com" target="_blank" class="footer-icon"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com" target="_blank" class="footer-icon"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 airnew. co. All rights reserved.
+    </div>
+    <div class="footer-bottom-policy">
+      <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+  <script>
+  // Product Data
+  const PRODUCTS_ROW1 = [
+    {id:1,name:"Airpad 3rd Generation",img:"images/pop3.png",price:43,offer:"25% Big Offer Coming Soon",avatars:["images/profile.png","images/user1.png"]},
+    {id:2,name:"Airpad Max",img:"images/why1.png",price:35,offer:"25% Big Offer Coming Soon",avatars:["images/profile.png","images/user2.jpeg"]},
+    {id:3,name:"Airpad Max Pro",img:"images/pop4.png",price:50,offer:"25% Big Offer Coming Soon",avatars:["images/profile.png","images/user3.jpeg"]},
+    {id:4,name:"Airpod Max",img:"images/pop2.png",price:35,offer:"25% Big Offer Coming Soon",avatars:["images/profile.png","images/user1.png"]}
+  ];
+  const PRODUCTS_ROW2 = [
+    {id:5,name:"Airpad Pro Max",img:"images/img-1.png",price:50,offer:"25% Big Offer Coming Soon",avatars:["images/profile.png","images/user1.png"]},
+    {id:6,name:"Wired Airpods",img:"images/img-2.png",price:35,offer:"25% Big Offer Coming Soon",avatars:["images/profile.png","images/user2.jpeg"]},
+    {id:7,name:"Wireless Earband",img:"images/img1.png",price:43,offer:"25% Big Offer Coming Soon",avatars:["images/profile.png","images/user3.jpeg"]},
+    {id:8,name:"Earpad Classic",img:"images/img-3.png",price:30,offer:"25% Big Offer Coming Soon",avatars:["images/profile.png","images/user1.png"]}
+  ];
+  const PRODUCTS_ROW3 = [
+    {id:9,name:"EarPad Pro",img:"images/img-5.png",price:43,offer:"25% Big Offer Coming Soon",avatars:["images/profile.png","images/user1.png"]},
+    {id:10,name:"EarPad Lite",img:"images/img-6.png",price:25,offer:"25% Big Offer Coming Soon",avatars:["images/profile.png","images/user2.jpeg"]},
+    {id:11,name:"AirPro Classic",img:"images/img-7.png",price:50,offer:"25% Big Offer Coming Soon",avatars:["images/profile.png","images/user3.jpeg"]},
+    {id:12,name:"Max Wireless",img:"images/img-8.png",price:30,offer:"25% Big Offer Coming Soon",avatars:["images/profile.png","images/user1.png"]}
+  ];
+
+  function renderCards(arr, targetId) {
+    const out = document.getElementById(targetId);
+    out.innerHTML = arr.map(p=>`
+      <div class="pop-card" data-id="${p.id}">
+        <div class="card-offer">
+          <span class="offer-label">${p.offer}</span>
+          <span class="material-icons wish-btn" title="Wishlist">&#10084;</span>
+        </div>
+        <div class="card-title">${p.name}</div>
+        <img src="${p.img}" alt="${p.name}" class="card-img">
+        <div class="card-price">$${p.price}</div>
+        <div class="card-row">
+          <button class="cart-btn material-icons" title="Add to Cart">shopping_cart</button>
+          <button class="buy-btn">Buy Now</button>
+          <div class="card-avatars">${p.avatars.map(a=>`<img src="${a}">`).join("")}</div>
+        </div>
+      </div>`).join('');
+  }
+
+  renderCards(PRODUCTS_ROW1,"popCardsScroll1");
+  renderCards(PRODUCTS_ROW2,"popCardsScroll2");
+  renderCards(PRODUCTS_ROW3,"popCardsScroll3");
+
+  // Cart/Wishlist Logic
+  function getArr(name){return JSON.parse(localStorage.getItem(name)||"[]");}
+  function setArr(name,arr){localStorage.setItem(name,JSON.stringify(arr));}
+  function addToArr(name,id){let arr=getArr(name);if(!arr.includes(id))arr.push(id);setArr(name,arr);}
+
+  document.addEventListener("click",e=>{
+    if(e.target.classList.contains("buy-btn")||e.target.classList.contains("cart-btn")){
+      const pid=e.target.closest(".pop-card").getAttribute("data-id");
+      addToArr("cart",pid);
+      window.location.href="cart.html";
+    }
+    if(e.target.classList.contains("wish-btn")){
+      const pid=e.target.closest(".pop-card").getAttribute("data-id");
+      addToArr("wishlist",pid);
+      e.target.classList.add("liked");
+      window.location.href="wishlist.html";
+    }
+  });
+
+  setTimeout(()=>{
+    document.querySelectorAll('.pop-card').forEach(card=>{
+      const pid=card.getAttribute('data-id');
+      if(getArr('wishlist').includes(pid)){
+        card.querySelector('.wish-btn').classList.add('liked');
+      }
+    });
+  },100);
+
+  // Drag to scroll
+  document.querySelectorAll('.popular-cards-container').forEach(container=>{
+    let down=false,startX,scrollLeft;
+    container.addEventListener('mousedown',e=>{
+      down=true;startX=e.pageX-container.offsetLeft;scrollLeft=container.scrollLeft;
+    });
+    container.addEventListener('mouseleave',()=>down=false);
+    container.addEventListener('mouseup',()=>down=false);
+    container.addEventListener('mousemove',e=>{
+      if(!down)return;e.preventDefault();
+      const x=e.pageX-container.offsetLeft;
+      container.scrollLeft=scrollLeft-(x-startX);
+    });
+  });
+  </script>
+  <script src="js/script.js"></script>
+</body>
+</html>

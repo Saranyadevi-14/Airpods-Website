@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Invoice</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/header.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+body { font-family: 'Poppins', sans-serif; background: #fff; margin: 0; }
+.order-summary-wrap {
+  max-width: 680px;
+  margin: 32px auto 0 auto;
+  background: #fff;
+  padding-bottom: 50px;
+}
+.order-top-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 34px;
+  border: 2px solid #bbb;
+  border-radius: 9px 9px 0 0;
+  padding: 26px 23px 18px 23px;
+}
+.order-pair { margin-right: 19px; }
+.order-label {
+  color: #242424;
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.order-value {
+  color: #191919;
+  font-size: 0.98rem;
+  font-weight: 500;
+}
+.order-blue-btn {
+  background: #2979FF;
+  color: #fff;
+  font-size: 1.13rem;
+  font-weight: 600;
+  padding: 11px 33px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  box-shadow: 0 3px 11px #2979FF18;
+  margin-top:2px;
+  transition: background .14s;
+}
+.order-blue-btn:hover { background:#135bcd;}
+.order-product-box {
+  display: flex;
+  align-items: center;
+  border: 2px solid #bbb;
+  border-top: none;
+  border-bottom: none;
+  border-radius: 0;
+  padding: 0 0 0 13px;
+  margin-bottom: 20px;
+  min-height: 130px;
+}
+.order-product-img img {
+  width: 120px;
+  height: 120px;
+  border-radius: 18px;
+  object-fit: contain;
+  margin-right: 24px;
+  background:#f8f8fa;
+}
+.order-product-details { display: flex; flex-direction: row; gap:48px; width:100%;}
+.order-product-details > div { flex:1;}
+.prod-label {
+  color: #232323;
+  font-size: 1.01rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.prod-value {
+  color: #252525;
+  font-size: 1.09rem;
+  font-weight: 500;
+}
+.prod-highlight { color: #2bba57; font-weight:700; }
+
+.order-line-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.13rem;
+  font-weight: 500;
+  margin: 0 0 9px 0;
+  padding: 10px 18px;
+  border-radius: 2px;
+}
+.blue-row {
+  background: #298fff;
+  color: #fff;
+  font-weight: 500;
+  margin-top: 12px;
+}
+.order-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.11rem;
+  color: #6a6c89;
+  margin-top: 14px;
+  margin-bottom: 5px;
+  padding: 9px 9px 0 18px;
+}
+@media (max-width: 750px) {
+  .order-summary-wrap { max-width: 98vw;}
+  .order-product-img img { width:68px; height:68px; }
+  .order-product-details { flex-direction:column; gap:12px;}
+  .order-top-box { flex-direction:column; gap: 9px; }
+}
+
+  </style>
+</head>
+<body>
+      <nav class="navbar" id="navbar">
+  <div class="logo-container">
+    <img src="images/logo.png" alt="AirPad Logo" class="logo-img">
+    <span id="airnew-txt" class="logo-text">Airnew</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="blog.html">Blogs</a></li>
+    <li><a href="contact.html">Contact us</a></li>
+    <li><a href="about.html">About us</a></li>
+  </ul>
+
+  <div class="nav-icons">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search">
+      <button id="searchBtn"><span class="material-icons">search</span></button>
+    </div>
+    <img src="images/profile.png" alt="Profile" id="profileIcon" class="icon">
+    <a href="wishlist.html"><span class="material-icons" title="Wishlist">favorite_border</span></a>
+    <a href="cart.html"><span class="material-icons" title="Cart">shopping_cart</span></a>
+    <span class="material-icons" id="bellIcon" title="Notifications">notifications</span>
+  </div>
+
+  <button class="hamburger" id="hamburgerBtn">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+</nav>
+
+<!-- Profile Overlay -->
+<div id="profileOverlay" class="overlay">
+  <h3>My Accounts</h3>
+  <a href="account.html">Account Information</a>
+  <a href="order.html">My Orders</a>
+  <a href="tracking.html">Tracking</a>
+  <a href="password.html">Password Manager</a>
+  <a href="logout.html">Logout</a>
+</div>
+
+<!-- Notifications Overlay -->
+<div id="bellOverlay" class="overlay">
+  <h3>Notifications</h3>
+  <ul>
+    <li>🔥 Big Offer: Grab your AirPad today!</li>
+    <li>🛍️ Your cart is waiting.</li>
+    <li>⏰ Hurry! Limited-time deal.</li>
+  </ul>
+</div>
+
+<!-- Search Result Popup -->
+<div id="searchResults" class="search-results"></div>
+  <div class="order-summary-wrap">
+    <div class="order-top-box">
+      <div class="order-pair">
+        <div class="order-label">Order ID</div>
+        <div class="order-value">#SJKD456FH</div>
+      </div>
+      <div class="order-pair">
+        <div class="order-label">Payment Method</div>
+        <div class="order-value">G-PAY</div>
+      </div>
+      <div class="order-pair">
+        <div class="order-label">Transaction Id</div>
+        <div class="order-value">TF59DHJK</div>
+      </div>
+      <div class="order-pair">
+        <div class="order-label">Estimate Delivery Date</div>
+        <div class="order-value">28 June 2025</div>
+      </div>
+      <button class="order-blue-btn" style="margin-left:auto">Download Invoice</button>
+    </div>
+
+    <div class="order-product-box">
+      <div class="order-product-img">
+        <img src="images/detail.png" alt="Airpad Pro Earband">
+      </div>
+      <div class="order-product-details">
+        <div>
+          <div class="prod-label">Product</div>
+          <div class="prod-value">Airpad Pro Earband</div>
+        </div>
+        <div>
+          <div class="prod-label">Date</div>
+          <div class="prod-value">22 August 2025</div>
+        </div>
+        <div>
+          <div class="prod-label">Price</div>
+          <div class="prod-value prod-highlight">$29</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-line-row blue-row">
+      <span>Shipping</span>
+      <span>Rs.0.0</span>
+    </div>
+    <div class="order-line-row blue-row">
+      <span>Taxes</span>
+      <span>Rs.0.0</span>
+    </div>
+    <div class="order-line-row blue-row">
+      <span>Coupon Discount</span>
+      <span>$200</span>
+    </div>
+
+    <div class="order-total-row">
+      <span>Total</span>
+      <span class="prod-highlight">$29</span>
+    </div>
+
+    <div style="display:flex; justify-content: flex-end; margin-top:38px;">
+      <button class="order-blue-btn">Track Order</button>
+    </div>
+  </div>
+  <footer class="footer-section">
+    <div class="footer-main">
+      <div class="footer-logo-col">
+        <img src="images/logo.png" alt="Logo" class="footer-logo-img">
+       <span id="airnew-txt" class="logo-text">Airnew</span>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Customer service</span>
+          <span>My Account</span>
+          <span>Checkup</span>
+          <span>FAQ</span>
+          <span>Return</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Company</span>
+          <span>About us</span>
+          <span>Blogs</span>
+          <span>Contact us</span>
+          <span>policy</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Our information</span>
+          <span>Privacy</span>
+          <span>Terms & Condition</span>
+          <span>Customer Feed back</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-right-info">
+          <span>Mobile: 123-456-789</span>
+          <span>Email_Airnew@gmail.com</span>
+          <span>Address : 12,,north city-001</span>
+          <div class="footer-icons">
+            <a href="https://wa.me/123456789" target="_blank" class="footer-icon"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://facebook.com" target="_blank" class="footer-icon"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com" target="_blank" class="footer-icon"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 airnew. co. All rights reserved.
+    </div>
+    <div class="footer-bottom-policy">
+      <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

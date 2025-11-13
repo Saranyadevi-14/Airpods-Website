@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Headphone Product</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/header.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ====================== PRODUCT SECTION ====================== */
+    .product-container {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 1300px;
+      margin: 40px auto;
+    }
+
+    .product-image img {
+      width: 190px;
+      border-radius: 10px;
+    }
+
+    .price {
+      font-size: 25px;
+      font-weight: 600;
+    }
+
+    #addToCartBtn {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #addToCartBtn:hover {
+      background: #0056b3;
+    }
+
+    .avatars img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      margin-right: -6px;
+      border: 2px solid #fff;
+    }
+
+    /* ====================== REVIEW SECTION ====================== */
+    .review-section {
+      max-width: 1300px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .review-section h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      color: #191919;
+    }
+
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .star {
+      color: #2d71f7;
+      font-size: 32px;
+    }
+
+    .rating-value {
+      font-size: 26px;
+      font-weight: bold;
+    }
+
+    .review-count {
+      color: #2d71f7;
+    }
+
+    .rating-bars div {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0;
+    }
+
+    .bar {
+      width: 100%;
+      height: 8px;
+      background: #ddd;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      background: #2d71f7;
+    }
+
+    .w-100 { width: 100%; }
+    .w-80 { width: 80%; }
+    .w-60 { width: 60%; }
+    .w-40 { width: 40%; }
+    .w-20 { width: 20%; }
+
+    /* ====================== POPULAR COLLECTIONS ====================== */
+    .popular-section {
+      margin-top: 60px;
+      text-align: center;
+    }
+
+    .popular-title {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 28px;
+      color: #191919;
+    }
+
+    .popular-row-scroll {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .popular-cards-container {
+      display: flex;
+      overflow-x: auto;
+      gap: 28px;
+      scroll-behavior: smooth;
+      width: 100%;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .popular-cards-container::-webkit-scrollbar { display: none; }
+
+    .pop-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(27,46,106,0.09);
+      min-width: 320px;
+      max-width: 320px;
+      padding: 22px 24px 18px 24px;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.2s;
+    }
+    .pop-card:hover {
+      box-shadow: 0 8px 25px rgba(41,121,255,0.15);
+    }
+
+    .card-offer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .offer-label {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #191919;
+    }
+    .material-icons.wish-btn {
+      font-size: 30px;
+      color: #2979FF;
+      cursor: pointer;
+    }
+    .material-icons.wish-btn.liked {
+      color: #ff0059;
+    }
+    .card-title {
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin: 10px 0 6px;
+    }
+    .card-img {
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 8px auto;
+    }
+    .card-price {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .card-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cart-btn {
+      font-size: 30px;
+      color: #222;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    .buy-btn {
+      background: #2979FF;
+      color: #fff;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 6px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.17s;
+    }
+    .buy-btn:hover {
+      background: #135bcd;
+    }
+    .card-avatars {
+      display: flex;
+      align-items: center;
+    }
+    .card-avatars img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      margin-left: -10px;
+      background: #eee;
+    }
+
+    /* ====================== RESPONSIVE ====================== */
+    @media (max-width: 900px) {
+      .product-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      .product-image img {
+        width: 160px;
+        margin-bottom: 12px;
+      }
+      #addToCartBtn {
+        width: 100%;
+        padding: 12px;
+      }
+      .review-section {
+        text-align: center;
+      }
+      .rating-bars div {
+        justify-content: space-between;
+      }
+      .popular-cards-container {
+        gap: 20px;
+        justify-content: flex-start;
+      }
+      .pop-card {
+        min-width: 85vw;
+        max-width: 85vw;
+      }
+      .card-img {
+        width: 60vw;
+        height: 45vw;
+      }
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="logo-container">
+    <img src="images/logo.png" alt="AirPad Logo" class="logo-img">
+    <span id="airnew-txt" class="logo-text">Airnew</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html"  class="active">Products</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="blog.html">Blogs</a></li>
+    <li><a href="contact.html">Contact us</a></li>
+    <li><a href="about.html">About us</a></li>
+  </ul>
+
+  <div class="nav-icons">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search">
+      <button id="searchBtn"><span class="material-icons">search</span></button>
+    </div>
+    <img src="images/profile.png" alt="Profile" id="profileIcon" class="icon">
+    <a href="wishlist.html"><span class="material-icons" title="Wishlist">favorite_border</span></a>
+    <a href="cart.html"><span class="material-icons" title="Cart">shopping_cart</span></a>
+    <span class="material-icons" id="bellIcon" title="Notifications">notifications</span>
+  </div>
+
+  <button class="hamburger" id="hamburgerBtn">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+</nav>
+
+<!-- Profile Overlay -->
+<div id="profileOverlay" class="overlay">
+  <h3>My Accounts</h3>
+  <a href="account.html">Account Information</a>
+  <a href="order.html">My Orders</a>
+  <a href="tracking.html">Tracking</a>
+  <a href="password.html">Password Manager</a>
+  <a href="logout.html">Logout</a>
+</div>
+
+<!-- Notifications Overlay -->
+<div id="bellOverlay" class="overlay">
+  <h3>Notifications</h3>
+  <ul>
+    <li>🔥 Big Offer: Grab your AirPad today!</li>
+    <li>🛍️ Your cart is waiting.</li>
+    <li>⏰ Hurry! Limited-time deal.</li>
+  </ul>
+</div>
+
+<!-- Search Result Popup -->
+<div id="searchResults" class="search-results"></div>
+  <!-- PRODUCT DETAIL -->
+  <div class="product-container">
+    <div class="product-image">
+      <img src="images/detail.png" alt="Headphone" />
+    </div>
+    <div class="product-info">
+      <p class="desc" style="font-size: 22px;"><strong>Description:</strong> High-quality wireless headphones with deep bass.</p>
+      <p class="price">$29</p>
+      <div class="buttons">
+        <button id="addToCartBtn">Buy Now</button>
+      </div>
+      <div class="avatars">
+        <img src="images/profile.png" alt="">
+        <img src="images/user1.png" alt="">
+        <img src="images/user2.jpeg" alt="">
+        <img src="images/user3.jpeg" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEW SECTION -->
+  <div class="review-section">
+    <h3>Review</h3>
+    <div class="rating">
+      <span class="star">★</span>
+      <span class="rating-value">4.8</span>
+      <p class="review-count">(345 Reviews)</p>
+    </div>
+
+    <div class="rating-bars">
+      <div><span>5 Star</span><div class="bar"><div class="fill w-100"></div></div></div>
+      <div><span>4 Star</span><div class="bar"><div class="fill w-80"></div></div></div>
+      <div><span>3 Star</span><div class="bar"><div class="fill w-60"></div></div></div>
+      <div><span>2 Star</span><div class="bar"><div class="fill w-40"></div></div></div>
+      <div><span>1 Star</span><div class="bar"><div class="fill w-20"></div></div></div>
+    </div>
+  </div>
+
+  <!-- POPULAR COLLECTIONS -->
+  <section class="popular-section">
+    <h2 class="popular-title">Similar Products</h2>
+    <div class="popular-row-scroll">
+      <div class="popular-cards-container" id="popCardsScroll">
+        <!-- CARD TEMPLATE -->
+        <div class="pop-card">
+          <div class="card-offer">
+            <span class="offer-label">25% Big Offer Coming Soon</span>
+            <span class="material-icons wish-btn">&#10084;</span>
+          </div>
+          <div class="card-title">Airpad Pro</div>
+          <img src="images/pop1.png" alt="Airpad Pro" class="card-img">
+          <div class="card-price">$29</div>
+          <div class="card-row">
+            <button class="cart-btn">🛒</button>
+            <button class="buy-btn">Buy Now</button>
+            <div class="card-avatars">
+              <img src="images/profile.png">
+              <img src="images/user1.png">
+              <img src="images/user2.jpeg">
+              <img src="images/user3.jpeg">
+            </div>
+          </div>
+        </div>
+
+        <div class="pop-card">
+          <div class="card-offer">
+            <span class="offer-label">25% Big Offer Coming Soon</span>
+            <span class="material-icons wish-btn">&#10084;</span>
+          </div>
+          <div class="card-title">Airpad Max</div>
+          <img src="images/pop2.png" alt="Airpad Max" class="card-img">
+          <div class="card-price">$35</div>
+          <div class="card-row">
+            <button class="cart-btn">🛒</button>
+            <button class="buy-btn">Buy Now</button>
+            <div class="card-avatars">
+              <img src="images/profile.png">
+              <img src="images/user1.png">
+              <img src="images/user2.jpeg">
+              <img src="images/user3.jpeg">
+            </div>
+          </div>
+        </div>
+
+        <div class="pop-card">
+          <div class="card-offer">
+            <span class="offer-label">25% Big Offer Coming Soon</span>
+            <span class="material-icons wish-btn">&#10084;</span>
+          </div>
+          <div class="card-title">Airpad 3rd Generation</div>
+          <img src="images/pop3.png" alt="Airpad 3rd Generation" class="card-img">
+          <div class="card-price">$43</div>
+          <div class="card-row">
+            <button class="cart-btn">🛒</button>
+            <button class="buy-btn">Buy Now</button>
+            <div class="card-avatars">
+              <img src="images/profile.png">
+              <img src="images/user1.png">
+              <img src="images/user2.jpeg">
+              <img src="images/user3.jpeg">
+            </div>
+          </div>
+        </div>
+
+        <div class="pop-card">
+          <div class="card-offer">
+            <span class="offer-label">25% Big Offer Coming Soon</span>
+            <span class="material-icons wish-btn">&#10084;</span>
+          </div>
+          <div class="card-title">Airpad Lite</div>
+          <img src="images/pop4.png" alt="Airpad Lite" class="card-img">
+          <div class="card-price">$19</div>
+          <div class="card-row">
+            <button class="cart-btn">🛒</button>
+            <button class="buy-btn">Buy Now</button>
+            <div class="card-avatars">
+              <img src="images/profile.png">
+              <img src="images/user1.png">
+              <img src="images/user2.jpeg">
+              <img src="images/user3.jpeg">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<footer class="footer-section">
+    <div class="footer-main">
+      <div class="footer-logo-col">
+        <img src="images/logo.png" alt="Logo" class="footer-logo-img">
+       <span id="airnew-txt" class="logo-text">Airnew</span>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Customer service</span>
+          <span>My Account</span>
+          <span>Checkup</span>
+          <span>FAQ</span>
+          <span>Return</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Company</span>
+          <span>About us</span>
+          <span>Blogs</span>
+          <span>Contact us</span>
+          <span>policy</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Our information</span>
+          <span>Privacy</span>
+          <span>Terms & Condition</span>
+          <span>Customer Feed back</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-right-info">
+          <span>Mobile: 123-456-789</span>
+          <span>Email_Airnew@gmail.com</span>
+          <span>Address : 12,,north city-001</span>
+          <div class="footer-icons">
+            <a href="https://wa.me/123456789" target="_blank" class="footer-icon"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://facebook.com" target="_blank" class="footer-icon"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com" target="_blank" class="footer-icon"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 airnew. co. All rights reserved.
+    </div>
+    <div class="footer-bottom-policy">
+      <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('addToCartBtn').addEventListener('click', function() {
+      const product = {
+        name: "SuperIQ Headphones",
+        price: 29,
+        image: "headphone.jpg"
+      };
+      localStorage.setItem("cartItem", JSON.stringify(product));
+      window.location.href = "cart.html";
+    });
+  </script>
+  <script src="js/cart.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

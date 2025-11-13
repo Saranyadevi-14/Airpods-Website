@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About AirPad</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/header.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700;500;400&display=swap');
+    body { font-family: 'Poppins', sans-serif; background: #fff; margin: 0; }
+    .about-section {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding-top: 16px;
+      padding-bottom: 34px;
+    }
+    .about-title {
+      text-align: center;
+      font-weight: 700;
+      font-size: 35px;
+      margin-bottom: 26px;
+      margin-top: 0;
+    }
+    .about-body {
+      font-size: 22px;
+      color: #232323;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-weight: 400;
+    }
+    .about-body strong, .about-body b {
+      font-weight: 700;
+      color: #191919;
+    }
+    .about-image-block {
+      width: 100%;
+      margin: 20px 0 23px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .about-image {
+      width: 100%;
+      max-width: 950px;
+      border-radius: 9px;
+      object-fit: cover;
+      box-shadow: 0 2px 18px #0001;
+      min-height: 140px;
+      min-width: 50vw;
+      max-height: 220px;
+    }
+    .about-emphasis {
+      font-size: 22px;
+      font-weight: 700;
+      margin-top: 18px;
+      margin-bottom: 9px;
+      display: block;
+      color: #1a1a1a;
+    }
+    .about-emphasis-desc {
+      font-size: 22px;
+      color: #222;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 700px) {
+      .about-section { max-width: 100vw; padding: 6vw 1vw; }
+      .about-title { font-size:1rem;margin-bottom:13px;}
+      .about-body, .about-emphasis-desc { font-size:.96rem;}
+      .about-image { max-width:98vw; min-width:80vw; max-height: 130px;}
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+  <div class="logo-container">
+    <img src="images/logo.png" alt="AirPad Logo" class="logo-img">
+    <span id="airnew-txt" class="logo-text">Airnew</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html" >Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="blog.html">Blogs</a></li>
+    <li><a href="contact.html">Contact us</a></li>
+    <li><a href="about.html" class="active">About us</a></li>
+  </ul>
+
+  <div class="nav-icons">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search">
+      <button id="searchBtn"><span class="material-icons">search</span></button>
+    </div>
+    <img src="images/profile.png" alt="Profile" id="profileIcon" class="icon">
+    <a href="wishlist.html"><span class="material-icons" title="Wishlist">favorite_border</span></a>
+    <a href="cart.html"><span class="material-icons" title="Cart">shopping_cart</span></a>
+    <span class="material-icons" id="bellIcon" title="Notifications">notifications</span>
+  </div>
+
+  <button class="hamburger" id="hamburgerBtn">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+</nav>
+
+<!-- Profile Overlay -->
+<div id="profileOverlay" class="overlay">
+  <h3>My Accounts</h3>
+  <a href="account.html">Account Information</a>
+  <a href="order.html">My Orders</a>
+  <a href="tracking.html">Tracking</a>
+  <a href="password.html">Password Manager</a>
+  <a href="logout.html">Logout</a>
+</div>
+
+<!-- Notifications Overlay -->
+<div id="bellOverlay" class="overlay">
+  <h3>Notifications</h3>
+  <ul>
+    <li>🔥 Big Offer: Grab your AirPad today!</li>
+    <li>🛍️ Your cart is waiting.</li>
+    <li>⏰ Hurry! Limited-time deal.</li>
+  </ul>
+</div>
+
+<!-- Search Result Popup -->
+<div id="searchResults" class="search-results"></div>
+  <section class="about-section">
+    <div class="about-title">
+      About AirPad – Redefining Everyday Comfort &amp; Technology
+    </div>
+    <div class="about-body">
+      At <b>AirPad</b>, we believe technology should be simple, stylish, and seamless. Our mission is to design smart products that blend innovation with comfort, making your daily life easier and more connected. From cutting-edge wearables to premium accessories, every AirPad product is crafted with precision, durability, and user-friendly design at its core.
+    </div>
+    <div class="about-image-block">
+      <img src="images/about.jpg" class="about-image" alt="AirPad Tech Ecommerce">
+    </div>
+    <div class="about-emphasis">
+      We’re not just building gadgets –
+      <span class="about-emphasis-desc">
+        we’re creating experiences that keep you healthy, connected, and ahead of the curve.
+      </span>
+    </div>
+  </section>
+  <footer class="footer-section">
+    <div class="footer-main">
+      <div class="footer-logo-col">
+        <img src="images/logo.png" alt="Logo" class="footer-logo-img">
+       <span id="airnew-txt" class="logo-text">Airnew</span>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Customer service</span>
+          <span>My Account</span>
+          <span>Checkup</span>
+          <span>FAQ</span>
+          <span>Return</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Company</span>
+          <span>About us</span>
+          <span>Blogs</span>
+          <span>Contact us</span>
+          <span>policy</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Our information</span>
+          <span>Privacy</span>
+          <span>Terms & Condition</span>
+          <span>Customer Feed back</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-right-info">
+          <span>Mobile: 123-456-789</span>
+          <span>Email_Airnew@gmail.com</span>
+          <span>Address : 12,,north city-001</span>
+          <div class="footer-icons">
+            <a href="https://wa.me/123456789" target="_blank" class="footer-icon"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://facebook.com" target="_blank" class="footer-icon"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com" target="_blank" class="footer-icon"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 airnew. co. All rights reserved.
+    </div>
+    <div class="footer-bottom-policy">
+      <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

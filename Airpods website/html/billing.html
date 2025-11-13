@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Billing Checkout Details</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/header.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f6f6f9;
+      margin: 0;
+      padding: 0;
+      color: #191919;
+    }
+    .checkout-top-box {
+      max-width: 650px;
+      margin: 30px auto 22px auto;
+      background: #fff;
+      border-radius: 13px;
+      display: flex;
+      align-items: flex-start;
+      box-shadow: 0 4px 16px rgba(41,121,255,0.06);
+      border: 1.2px solid #dfdfdf;
+      overflow: hidden;
+    }
+    .checkout-img {
+      width: 180px;
+      height: 165px;
+      object-fit: contain;
+      background: #fafafc;
+      border-radius: 13px 0 0 13px;
+      margin-right: 15px;
+    }
+    .checkout-detail-box {
+      padding: 22px 18px 12px 6px;
+      flex-grow: 1;
+    }
+    .checkout-detail-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .checkout-detail-label {
+      font-weight: 500;
+      font-size: 1rem;
+      margin-bottom: 2px;
+      color: #333;
+    }
+    .checkout-detail-date,
+    .checkout-detail-price {
+      font-size: 1rem;
+      color: #252525;
+      margin-bottom: 6px;
+    }
+    .checkout-detail-price {
+      color: #13b524;
+      font-weight: 600;
+      font-size: 1.08rem;
+    }
+    .checkout-summary-box {
+      background: #fff;
+      border-radius: 12px;
+      margin-left: auto;
+      border: 1.2px solid #dfdfdf;
+      box-shadow: 0 2px 8px rgba(41,121,255,0.09);
+      padding: 15px 18px;
+      width: 270px;
+      min-width: 220px;
+      margin-top: 19px;
+      font-size: 1.01rem;
+    }
+    .checkout-summary-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px dotted #ececec;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-label { color: #141414; }
+    .summary-val { font-weight: 600;}
+    .summary-total-row {
+      font-size: 1.13rem;
+      font-weight: 700;
+      color: #13b524;
+      margin-top: 9px;
+      display: flex; justify-content: space-between;
+    }
+    .checkout-pay-btn {
+      margin-top: 13px;
+      width: 100%;
+      background: #2979FF;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: 8px 1px;
+      cursor: pointer;
+      box-shadow: 0 2px 7px rgba(41,121,255,0.10);
+      transition: background 0.14s;
+      display: block;
+    }
+    .checkout-pay-btn:hover { background: #135bcd; }
+    /* Form layout */
+    .checkout-form-box {
+      max-width: 800px;
+      margin: 45px auto 40px auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 2px 9px rgba(41,121,255,0.07);
+      border: 1.2px solid #dfdfdf;
+      padding: 40px 46px 25px 46px;
+    }
+    .checkout-form-row {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 23px;
+    }
+    .checkout-form-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .checkout-label {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 5px;
+      color: #222;
+    }
+    .checkout-input {
+      padding: 7px 10px;
+      font-size: 1rem;
+      border: 1.5px solid #d3d3d3;
+      border-radius: 7px;
+      outline: none;
+      background: #f6f6f9;
+      margin-bottom: 8px;
+      font-family: 'Poppins', sans-serif;
+      transition: border 0.14s;
+    }
+    .checkout-input:focus {
+      border-color: #2979FF;
+      background: #fff;
+    }
+    .checkout-checkbox-row {
+      margin-top: 24px;
+      margin-bottom: 5px;
+      font-size: 0.98rem;
+      color: #222;
+    }
+    .checkout-checkbox-row label {
+      margin-right: 33px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    input[type=checkbox] { margin-right: 6px;}
+    @media (max-width: 900px) {
+      .checkout-top-box, .checkout-form-box { max-width: 98vw; }
+      .checkout-form-box { padding: 24px 5vw;}
+    }
+    @media (max-width: 600px) {
+      .checkout-top-box { flex-direction: column; align-items: center; }
+      .checkout-img { width: 75vw; height: 29vw; margin-right: 0; border-radius: 14px 14px 0 0;}
+      .checkout-summary-box { margin-top: 10px; width:98vw;}
+      .checkout-form-box { padding: 13px 2vw;}
+      .checkout-form-row { flex-direction: column; gap: 8px;}
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+  <div class="logo-container">
+    <img src="images/logo.png" alt="AirPad Logo" class="logo-img">
+    <span id="airnew-txt" class="logo-text">Airnew</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html" >Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="blog.html">Blogs</a></li>
+    <li><a href="contact.html">Contact us</a></li>
+    <li><a href="about.html">About us</a></li>
+  </ul>
+
+  <div class="nav-icons">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search">
+      <button id="searchBtn"><span class="material-icons">search</span></button>
+    </div>
+    <img src="images/profile.png" alt="Profile" id="profileIcon" class="icon">
+   <a href="wishlist.html"><span class="material-icons" title="Wishlist">favorite_border</span></a>
+    <a href="cart.html"><span class="material-icons" title="Cart">shopping_cart</span></a>
+    <span class="material-icons" id="bellIcon" title="Notifications">notifications</span>
+  </div>
+
+  <button class="hamburger" id="hamburgerBtn">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+</nav>
+
+<!-- Profile Overlay -->
+<div id="profileOverlay" class="overlay">
+  <h3>My Accounts</h3>
+  <a href="account.html">Account Information</a>
+  <a href="order.html">My Orders</a>
+  <a href="tracking.html">Tracking</a>
+  <a href="password.html">Password Manager</a>
+  <a href="logout.html">Logout</a>
+</div>
+
+<!-- Notifications Overlay -->
+<div id="bellOverlay" class="overlay">
+  <h3>Notifications</h3>
+  <ul>
+    <li>🔥 Big Offer: Grab your AirPad today!</li>
+    <li>🛍️ Your cart is waiting.</li>
+    <li>⏰ Hurry! Limited-time deal.</li>
+  </ul>
+</div>
+
+<!-- Search Result Popup -->
+<div id="searchResults" class="search-results"></div>
+  <h3 style="text-align:center;margin-top:12px;font-size:1.01rem;font-weight:600;">Billing Check out Details</h3>
+  <div class="checkout-top-box">
+    <img src="images/pop1.png" alt="Product" class="checkout-img">
+    <div class="checkout-detail-box">
+      <div class="checkout-detail-title">Product</div>
+      <div class="checkout-detail-label">Airpad Pro Earband</div>
+      <div class="checkout-detail-title">Date</div>
+      <div class="checkout-detail-date">22 August 2025</div>
+      <div class="checkout-detail-title">Price</div>
+      <div class="checkout-detail-price">$29</div>
+    </div>
+    <div class="checkout-summary-box">
+      <div class="checkout-summary-title">Order Summary</div>
+      <div class="summary-row"><span class="summary-label">Items</span><span class="summary-val">1</span></div>
+      <div class="summary-row"><span class="summary-label">Subtotal</span><span class="summary-val">$0.31</span></div>
+      <div class="summary-row"><span class="summary-label">Shipping</span><span class="summary-val">$0.00</span></div>
+      <div class="summary-row"><span class="summary-label">Taxes</span><span class="summary-val">$0.00</span></div>
+      <div class="summary-row"><span class="summary-label">Coupen Discount</span><span class="summary-val">$0.20</span></div>
+      <div class="summary-total-row"><span>Total</span><span>$29</span></div>
+      <button class="checkout-pay-btn" onclick="window.location.href='payment.html'">Proceed to Pay</button>
+    </div>
+  </div>
+  <form class="checkout-form-box">
+    <div class="checkout-form-row">
+      <div class="checkout-form-col">
+        <label class="checkout-label">First Name*</label>
+        <input class="checkout-input" type="text" name="fname" required>
+      </div>
+      <div class="checkout-form-col">
+        <label class="checkout-label">Last Name*</label>
+        <input class="checkout-input" type="text" name="lname" required>
+      </div>
+    </div>
+    <div class="checkout-form-row">
+      <div class="checkout-form-col">
+        <label class="checkout-label">Country*</label>
+        <input class="checkout-input" type="text" name="country" required>
+      </div>
+      <div class="checkout-form-col">
+        <label class="checkout-label">Street address*</label>
+        <input class="checkout-input" type="text" name="address" required>
+      </div>
+    </div>
+    <div class="checkout-form-row">
+      <div class="checkout-form-col">
+        <label class="checkout-label">City*</label>
+        <input class="checkout-input" type="text" name="city" required>
+      </div>
+      <div class="checkout-form-col">
+        <label class="checkout-label">State*</label>
+        <input class="checkout-input" type="text" name="state" required>
+      </div>
+    </div>
+    <div class="checkout-form-row">
+      <div class="checkout-form-col">
+        <label class="checkout-label">Zipcode*</label>
+        <input class="checkout-input" type="text" name="zipcode" required>
+      </div>
+      <div class="checkout-form-col">
+        <label class="checkout-label">Phone Number*</label>
+        <input class="checkout-input" type="tel" name="phone" required>
+      </div>
+    </div>
+    <div class="checkout-form-row">
+      <div class="checkout-form-col">
+        <label class="checkout-label">Email id*</label>
+        <input class="checkout-input" type="email" name="email" required>
+      </div>
+    </div>
+    <div class="checkout-checkbox-row">
+      <label><input type="checkbox" name="diff_bill">Use a different billing Address</label>
+      <label><input type="checkbox" name="same_ship">Same as Shipping Address</label>
+    </div>
+  </form>
+  <footer class="footer-section">
+    <div class="footer-main">
+      <div class="footer-logo-col">
+        <img src="images/logo.png" alt="Logo" class="footer-logo-img">
+       <span id="airnew-txt" class="logo-text">Airnew</span>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Customer service</span>
+          <span>My Account</span>
+          <span>Checkup</span>
+          <span>FAQ</span>
+          <span>Return</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Company</span>
+          <span>About us</span>
+          <span>Blogs</span>
+          <span>Contact us</span>
+          <span>policy</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Our information</span>
+          <span>Privacy</span>
+          <span>Terms & Condition</span>
+          <span>Customer Feed back</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-right-info">
+          <span>Mobile: 123-456-789</span>
+          <span>Email_Airnew@gmail.com</span>
+          <span>Address : 12,,north city-001</span>
+          <div class="footer-icons">
+            <a href="https://wa.me/123456789" target="_blank" class="footer-icon"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://facebook.com" target="_blank" class="footer-icon"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com" target="_blank" class="footer-icon"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 airnew. co. All rights reserved.
+    </div>
+    <div class="footer-bottom-policy">
+      <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

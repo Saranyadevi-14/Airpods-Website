@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Our Airpad Gallery</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/header.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700;500;400&display=swap');
+    body { background: #fff; font-family: 'Poppins', sans-serif; margin: 0; }
+  .gallery-section {
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.gallery-title {
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-top: 28px;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+.gallery-desc {
+  text-align: center;
+  font-size: 1.53rem;
+  font-weight: 400;
+  color: #121212;
+  margin-bottom: 56px;
+}
+
+.gallery-content-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 79px;
+}
+
+.gallery-text-blocks {
+  flex: 1;
+  min-width: 320px;
+  max-width: 400px;
+}
+
+.gallery-block {
+  margin-bottom: 62px;
+}
+
+.gallery-block-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #181818;
+  margin-bottom: 18px;
+}
+
+.gallery-block-desc {
+  font-size: 1.22rem;
+  color: #191919;
+  font-weight: 400;
+  line-height: 1.36;
+}
+
+.gallery-image-block {
+  flex: 0 1 560px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gallery-image {
+  width: 500px;
+  max-width: 100vw;
+  height: 467px;
+  object-fit: cover;
+  border-radius: 40px;
+  box-shadow: 0 4px 24px #19191913;
+  background: #eee;
+  display: block;
+}
+@media (max-width: 1024px) {
+  .gallery-content-row {
+    gap: 45px;
+  }
+
+  .gallery-title {
+    font-size: 2rem;
+  }
+
+  .gallery-desc {
+    font-size: 1.3rem;
+    margin-bottom: 40px;
+  }
+
+  .gallery-block-title {
+    font-size: 1.45rem;
+  }
+
+  .gallery-block-desc {
+    font-size: 1.1rem;
+  }
+
+  .gallery-image {
+    width: 420px;
+    height: 400px;
+  }
+}
+@media (max-width: 768px) {
+  .gallery-content-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .gallery-text-blocks {
+    max-width: 90%;
+    text-align: center;
+  }
+
+  .gallery-block {
+    margin-bottom: 38px;
+  }
+
+  .gallery-title {
+    font-size: 1.8rem;
+  }
+
+  .gallery-desc {
+    font-size: 1.1rem;
+    margin-bottom: 32px;
+  }
+
+  .gallery-image {
+    width: 90%;
+    height: auto;
+    border-radius: 25px;
+  }
+
+  .gallery-block-title {
+    font-size: 1.3rem;
+  }
+
+  .gallery-block-desc {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+}
+@media (max-width: 480px) {
+  .gallery-title {
+    font-size: 1.6rem;
+  }
+
+  .gallery-desc {
+    font-size: 1rem;
+  }
+
+  .gallery-image {
+    width: 100%;
+    border-radius: 20px;
+  }
+
+  .gallery-block-title {
+    font-size: 1.2rem;
+  }
+
+  .gallery-block-desc {
+    font-size: 0.95rem;
+  }
+}
+.highlight-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 0px 0px;
+  max-width: 1230px;
+  margin: 48px auto 0 auto;
+  align-items: center;
+  justify-items: center;
+  min-height: 380px;
+}
+
+/* ---------- Main Desktop Design ---------- */
+.highlight-lifestyle {
+  grid-column: 1/2;
+  grid-row: 1/2;
+  text-align: left;
+  padding-left: 12px;
+  padding-bottom: 24px;
+  align-self: end;
+  justify-self: start;
+  min-width: 170px;
+}
+.highlight-lifestyle-title {
+  font-weight: 700;
+  font-size: 25px;
+  margin-bottom: 10px;
+  color: #171717;
+}
+.highlight-lifestyle-desc {
+  font-size: 20px;
+  color: #19191a;
+  line-height: 1.36;
+}
+.highlight-productshowcase {
+  grid-column: 3/4;
+  grid-row: 1/2;
+  text-align: right;
+  padding-right: 12px;
+  padding-bottom: 24px;
+  align-self: end;
+  min-width: 190px;
+}
+.highlight-ps-title {
+  font-weight: 700;
+  font-size: 25px;
+  margin-bottom: 10px;
+  color: #171717;
+}
+.highlight-ps-desc {
+  font-size: 20px;
+  color: #19191a;
+  line-height: 1.36;
+}
+.highlight-main-img {
+  grid-column: 2/3;
+  grid-row: 1/2;
+  text-align: center;
+  align-self: end;
+}
+.highlight-main-img img {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 8px;
+}
+.highlight-main-text {
+  font-weight: 700;
+  font-size: 22px;
+  color: #171717;
+  text-align: center;
+  margin-top: -1px;
+  margin-bottom: 0;
+}
+.highlight-left-img {
+  grid-column: 1/2;
+  grid-row: 3/4;
+  text-align: center;
+  align-self: start;
+  margin-top: -7px;
+}
+.highlight-left-img img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 9px;
+}
+.highlight-left-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 22px;
+  margin-top: 0;
+  color: #171717;
+}
+.highlight-review {
+  grid-column: 2/3;
+  grid-row: 2/4;
+  justify-self: center;
+  align-self: center;
+  margin-top: 0;
+  padding: 0;
+  text-align: center;
+}
+.review-label {
+  color: #2990FF;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.review-star {
+  color: #2990FF;
+  font-size: 2.9rem;
+  vertical-align: middle;
+  margin-bottom: -7px;
+  display: inline-block;
+}
+.review-score {
+  color: #1396fa;
+  font-weight: 800;
+  font-size: 2.71rem;
+  margin: 0 7px;
+  vertical-align: middle;
+  display: inline-block;
+}
+.review-count {
+  color: #787ccf;
+  font-size: 1.04rem;
+  display: block;
+  margin-top: 4px;
+}
+.highlight-right-img {
+  grid-column: 3/4;
+  grid-row: 3/4;
+  text-align: center;
+  align-self: start;
+  margin-top: -7px;
+}
+.highlight-right-img img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 9px;
+}
+.highlight-right-title {
+  text-align: center;
+  font-weight: 700;
+  font-size: 22px;
+  margin-top: 0;
+  color: #171717;
+}
+@media (max-width: 767px) {
+  .highlight-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 20px;
+    text-align: center;
+    margin: 28px auto;
+  }
+
+  .highlight-lifestyle,
+  .highlight-productshowcase {
+    text-align: center;
+    padding: 0;
+    margin-bottom: 10px;
+  }
+
+  .highlight-lifestyle-title,
+  .highlight-ps-title {
+    font-size: 20px;
+  }
+
+  .highlight-lifestyle-desc,
+  .highlight-ps-desc {
+    font-size: 16px;
+  }
+
+  .highlight-main-img img {
+    width: 180px;
+    height: 180px;
+  }
+
+  .highlight-main-text {
+    font-size: 20px;
+  }
+
+  .highlight-left-img img,
+  .highlight-right-img img {
+    width: 150px;
+    height: 150px;
+  }
+
+  .highlight-left-title,
+  .highlight-right-title {
+    font-size: 18px;
+  }
+
+  .review-star {
+    font-size: 2.2rem;
+  }
+
+  .review-score {
+    font-size: 2rem;
+  }
+
+  .review-count {
+    font-size: 0.9rem;
+  }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  .highlight-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto auto;
+    gap: 18px;
+  }
+
+  .highlight-lifestyle {
+    grid-column: 1/2;
+    grid-row: 1/2;
+    text-align: left;
+  }
+
+  .highlight-productshowcase {
+    grid-column: 2/3;
+    grid-row: 1/2;
+    text-align: right;
+  }
+
+  .highlight-main-img {
+    grid-column: 1/3;
+    grid-row: 2/3;
+    text-align: center;
+  }
+
+  .highlight-review {
+    grid-column: 1/3;
+    grid-row: 3/4;
+    margin-top: 0;
+  }
+
+  .highlight-left-img {
+    grid-column: 1/2;
+    grid-row: 4/5;
+  }
+
+  .highlight-right-img {
+    grid-column: 2/3;
+    grid-row: 4/5;
+  }
+
+  .highlight-main-img img {
+    width: 220px;
+    height: 220px;
+  }
+
+  .highlight-left-img img,
+  .highlight-right-img img {
+    width: 170px;
+    height: 170px;
+  }
+
+  .highlight-lifestyle-title,
+  .highlight-ps-title {
+    font-size: 23px;
+  }
+}
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+  <div class="logo-container">
+    <img src="images/logo.png" alt="AirPad Logo" class="logo-img">
+    <span id="airnew-txt" class="logo-text">Airnew</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html" >Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="gallery.html" class="active">Gallery</a></li>
+    <li><a href="blog.html">Blogs</a></li>
+    <li><a href="contact.html">Contact us</a></li>
+    <li><a href="about.html">About us</a></li>
+  </ul>
+
+  <div class="nav-icons">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search">
+      <button id="searchBtn"><span class="material-icons">search</span></button>
+    </div>
+    <img src="images/profile.png" alt="Profile" id="profileIcon" class="icon">
+    <span class="material-icons" title="Wishlist">favorite_border</span>
+    <span class="material-icons" title="Cart">shopping_cart</span>
+    <span class="material-icons" id="bellIcon" title="Notifications">notifications</span>
+  </div>
+
+  <button class="hamburger" id="hamburgerBtn">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+</nav>
+
+<!-- Profile Overlay -->
+<div id="profileOverlay" class="overlay">
+  <h3>My Accounts</h3>
+  <a href="account.html">Account Information</a>
+  <a href="order.html">My Orders</a>
+  <a href="tracking.html">Tracking</a>
+  <a href="password.html">Password Manager</a>
+  <a href="logout.html">Logout</a>
+</div>
+
+<!-- Notifications Overlay -->
+<div id="bellOverlay" class="overlay">
+  <h3>Notifications</h3>
+  <ul>
+    <li>🔥 Big Offer: Grab your AirPad today!</li>
+    <li>🛍️ Your cart is waiting.</li>
+    <li>⏰ Hurry! Limited-time deal.</li>
+  </ul>
+</div>
+
+<!-- Search Result Popup -->
+<div id="searchResults" class="search-results"></div>
+<section class="gallery-section">
+  <div class="gallery-title">Our Airpad Gallery</div>
+  <div class="gallery-desc">
+    Discover the sleek design, premium build, and ultimate comfort of AirPad through our curated gallery.
+  </div>
+  <div class="gallery-content-row">
+    <div class="gallery-text-blocks">
+      <div class="gallery-block">
+        <div class="gallery-block-title">In-Use Gallery</div>
+        <div class="gallery-block-desc">
+          Stay Connected Anytime, Anywhere<br>
+          AirPad Moves With Your Lifestyle
+        </div>
+      </div>
+      <div class="gallery-block">
+        <div class="gallery-block-title">Close-up Details</div>
+        <div class="gallery-block-desc">
+          Precision Engineering, Inside &amp; Out<br>
+          Every Curve Designed for You
+        </div>
+      </div>
+    </div>
+    <div class="gallery-image-block">
+      <img src="images/user1.png" class="gallery-image" alt="Airpad use gallery">
+    </div>
+  </div>
+</section>
+<div class="highlight-grid">
+  <div class="highlight-lifestyle">
+    <div class="highlight-lifestyle-title">Lifestyle Shots</div>
+    <div class="highlight-lifestyle-desc">
+      Seamless Fit for Work, Play &amp; Travel<br>
+      Your Everyday Comfort Partner
+    </div>
+  </div>
+  <div class="highlight-main-img">
+    <img src="images/pop2.png" alt="Airpad 3rd Generation">
+    <div class="highlight-main-text">Airpad 3rd Generation</div>
+  </div>
+  <div class="highlight-productshowcase">
+    <div class="highlight-ps-title">Product Showcase</div>
+    <div class="highlight-ps-desc">
+      Minimalist Design, Maximum Impact<br>
+      Crafted for Elegance &amp; Durability
+    </div>
+  </div>
+  <div class="highlight-left-img">
+    <img src="images/img1.png" alt="Airpad Max Pro">
+    <div class="highlight-left-title">Airpad Max Pro</div>
+  </div>
+  <div class="highlight-review">
+    <div class="review-label">Review</div>
+    <span class="review-star">&#11088;</span>
+    <span class="review-score">4.8</span>
+    <div class="review-count">( 345 Reviews )</div>
+  </div>
+  <div class="highlight-right-img">
+    <img src="images/pop3.png" alt="Airpad Max">
+    <div class="highlight-right-title">Airpad Max</div>
+  </div>
+</div>
+<footer class="footer-section">
+    <div class="footer-main">
+      <div class="footer-logo-col">
+        <img src="images/logo.png" alt="Logo" class="footer-logo-img">
+       <span id="airnew-txt" class="logo-text">Airnew</span>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Customer service</span>
+          <span>My Account</span>
+          <span>Checkup</span>
+          <span>FAQ</span>
+          <span>Return</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Company</span>
+          <span>About us</span>
+          <span>Blogs</span>
+          <span>Contact us</span>
+          <span>policy</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Our information</span>
+          <span>Privacy</span>
+          <span>Terms & Condition</span>
+          <span>Customer Feed back</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-right-info">
+          <span>Mobile: 123-456-789</span>
+          <span>Email_Airnew@gmail.com</span>
+          <span>Address : 12,,north city-001</span>
+          <div class="footer-icons">
+            <a href="https://wa.me/123456789" target="_blank" class="footer-icon"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://facebook.com" target="_blank" class="footer-icon"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com" target="_blank" class="footer-icon"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 airnew. co. All rights reserved.
+    </div>
+    <div class="footer-bottom-policy">
+      <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+<script src="js/script.js"></script>
+</body>
+</html>

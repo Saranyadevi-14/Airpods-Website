@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Section</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/header.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap');
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f6f6f9;
+      margin: 0;
+      padding: 0;
+      color: #191919;
+    }
+    h3 {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 1.13rem;
+      font-weight: 700;
+    }
+    .payment-summary-row {
+      max-width: 1000px;
+      margin: 18px auto 26px auto;
+      display: flex;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(41,121,255,0.06);
+      border: 1.2px solid #dfdfdf;
+      padding: 0 0 17px 0;
+    }
+    .p-sum-img {
+      width: 200px; height: 160px; object-fit: contain; background: #f8f8ff; border-radius: 14px 0 0 14px; margin: 12px 18px 2px 12px;
+    }
+    .p-sum-details {
+      flex: 1;
+      padding: 20px 11px 0 0;
+    }
+    .p-sum-label {
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .p-sum-value {
+      font-weight: 500;
+      margin-bottom: 9px;
+      color: #333;
+    }
+    .p-sum-date {
+      color: #656565;
+      font-size: 0.99rem;
+    }
+    .p-sum-price {
+      color: #13b524;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    .p-sum-summary {
+      min-width: 270px;
+      margin: 20px 18px 2px 12px;
+      border-radius: 9px;
+      border: 1px solid #e2e2e2;
+      background: #fff;
+      padding: 13px 15px;
+      font-size: 1rem;
+    }
+    .p-sum-summary-title { font-weight: 700; margin-bottom: 5px; }
+    .p-sum-summary-row { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dotted #e3e3e3;}
+    .p-sum-summary-row:last-child { border-bottom: none;}
+    .p-sum-total { font-weight: 700; font-size: 1.09rem; color: #13b524;}
+    /* Center Block */
+    .pay-center {
+      text-align: center;
+      margin: 26px 0;
+    }
+    .pay-box {
+      background: #2979FF;
+      color: #fff;
+      width: 320px;
+      border-radius: 6px;
+      margin: 0 auto;
+      box-shadow: 0 8px 32px #2979ff19;
+      padding: 29px 12px 22px 12px;
+      position: relative;
+      min-height: 160px;
+    }
+    .pay-title {
+      font-size: 1.22rem;
+      font-weight: 600;
+      margin-bottom: 11px;
+      letter-spacing: .7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .pay-dropdown-arrow { font-size: 1.4rem; transition: transform 0.17s;}
+    .pay-dropdown-arrow.open { transform: rotate(180deg);}
+    .pay-options {
+      background: transparent;
+      margin-top: 12px;
+      text-align: left;
+      margin-left: 48px;
+    }
+    .radio-row { display: flex; align-items: center; margin-bottom: 14px; cursor: pointer;}
+    .pay-radio { width: 19px; height: 19px; accent-color: #fff; margin-right: 13px;}
+    .pay-label { font-size: 1.08rem;}
+    .pay-icon { width: 28px; margin-left: 13px;}
+    .pay-ok-btn {
+      background: #fff;
+      color: #2979FF;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 7px;
+      margin-top: 12px;
+      padding: 5px 25px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .pay-ok-btn:hover { background: #e2ecff;}
+    /* Payment form popup */
+    .popup-outer {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(30,38,90,0.10);
+      display: none; align-items: center; justify-content: center;
+      z-index: 9000;
+    }
+    .popup-inner {
+      background: #2979FF;
+      border-radius: 16px;
+      min-width: 340px;
+      max-width: 97vw;
+      padding: 35px 26px 32px 26px;
+      color: #fff;
+      box-shadow: 0 8px 28px #2979ff14;
+      position: relative;
+    }
+    .popup-inner h4 {
+      margin: 0 0 16px 0;
+      font-size: 1.18rem;
+      font-weight: 600;
+      text-align: left;
+    }
+    .pay-form-row { margin-bottom: 15px; text-align: left;}
+    .popup-label {font-size: 1.06rem;margin-bottom: 3px;display: block;}
+    .popup-input {
+      width: 100%;
+      padding: 7px;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: none;
+      margin-bottom: 6px;
+      outline: none;
+      font-family: inherit;
+    }
+    .gpay-logo {
+      width: 70px; display: block; float: right; margin-top: -63px; margin-bottom: 9px;
+      border-radius: 13px;
+      box-shadow: 0 3px 18px #fff2;
+      background: #fff;
+    }
+    .popup-btn {
+      background: #fff;
+      color: #2979FF;
+      font-weight: 600;
+      border: none;
+      padding: 8px 30px;
+      border-radius: 7px;
+      font-size: 1.04rem;
+      cursor: pointer;
+      box-shadow: 0 1px 10px #2979FF19;
+    }
+    .popup-btn:hover { background: #e8f0fe;}
+    /* Success popup */
+    .success-popup-outer {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 9900;
+      background: rgba(50,170,100,0.20); display: none; align-items: center; justify-content: center;
+    }
+    .success-popup-inner {
+      min-width: 320px; background: #fff;
+      border-radius: 17px; padding: 40px 32px;
+      text-align: center; color: #05b829; box-shadow: 0 6px 30px #0002;
+      font-size: 1.29rem;
+      font-weight: 700;
+    }
+    @media (max-width: 700px) {
+      .pay-box, .popup-inner, .success-popup-inner { min-width:80vw;}
+      .payment-summary-row { flex-direction: column; align-items:center; }
+      .p-sum-img { width: 60vw; height: 25vw; margin:11px auto;}
+      .p-sum-summary { margin:8px auto;}
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+  <div class="logo-container">
+    <img src="images/logo.png" alt="AirPad Logo" class="logo-img">
+    <span id="airnew-txt" class="logo-text">Airnew</span>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="blog.html">Blogs</a></li>
+    <li><a href="contact.html">Contact us</a></li>
+    <li><a href="about.html">About us</a></li>
+  </ul>
+
+  <div class="nav-icons">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search">
+      <button id="searchBtn"><span class="material-icons">search</span></button>
+    </div>
+    <img src="images/profile.png" alt="Profile" id="profileIcon" class="icon">
+    <a href="wishlist.html"><span class="material-icons" title="Wishlist">favorite_border</span></a>
+    <a href="cart.html"><span class="material-icons" title="Cart">shopping_cart</span></a>
+    <span class="material-icons" id="bellIcon" title="Notifications">notifications</span>
+  </div>
+
+  <button class="hamburger" id="hamburgerBtn">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </button>
+</nav>
+
+<!-- Profile Overlay -->
+<div id="profileOverlay" class="overlay">
+  <h3>My Accounts</h3>
+  <a href="account.html">Account Information</a>
+  <a href="order.html">My Orders</a>
+  <a href="tracking.html">Tracking</a>
+  <a href="password.html">Password Manager</a>
+  <a href="logout.html">Logout</a>
+</div>
+
+<!-- Notifications Overlay -->
+<div id="bellOverlay" class="overlay">
+  <h3>Notifications</h3>
+  <ul>
+    <li>🔥 Big Offer: Grab your AirPad today!</li>
+    <li>🛍️ Your cart is waiting.</li>
+    <li>⏰ Hurry! Limited-time deal.</li>
+  </ul>
+</div>
+
+<!-- Search Result Popup -->
+<div id="searchResults" class="search-results"></div>
+  <h3>Payment Section</h3>
+  <div class="payment-summary-row">
+    <img src="images/pop1.png" alt="Airpad Pro" class="p-sum-img">
+    <div class="p-sum-details">
+      <div class="p-sum-label">Product</div>
+      <div class="p-sum-value">Airpad Pro Earband</div>
+      <div class="p-sum-label">Date</div>
+      <div class="p-sum-date">22 August 2025</div>
+      <div class="p-sum-label">Price</div>
+      <div class="p-sum-price">$29</div>
+    </div>
+    <div class="p-sum-summary">
+      <div class="p-sum-summary-title">Order Summary</div>
+      <div class="p-sum-summary-row"><span>Items</span><span>1</span></div>
+      <div class="p-sum-summary-row"><span>Subtotal</span><span>$0.31</span></div>
+      <div class="p-sum-summary-row"><span>Shipping</span><span>$0.00</span></div>
+      <div class="p-sum-summary-row"><span>Taxes</span><span>$0.00</span></div>
+      <div class="p-sum-summary-row"><span>Coupen Discount</span><span>$0.20</span></div>
+      <div class="p-sum-summary-row p-sum-total"><span>Total</span><span>$29</span></div>
+    </div>
+  </div>
+  <div class="pay-center">
+    <div class="pay-box">
+      <div class="pay-title" id="payDropTitle">
+        Payment
+        <span class="pay-dropdown-arrow" id="payDropArrow">&#94;</span>
+      </div>
+      <div class="pay-options" id="payOptions">
+        <label class="radio-row"><input type="radio" class="pay-radio" name="paymode" value="gpay">
+          <span class="pay-label">Google pay</span>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Google_Pay_Logo.svg" class="pay-icon"></label>
+        <label class="radio-row"><input type="radio" class="pay-radio" name="paymode" value="phonepe">
+          <span class="pay-label">Phone pay</span>
+          <img src="https://cdn.iconscout.com/icon/free/png-256/phonepe-2709167-2249156.png" class="pay-icon"></label>
+        <label class="radio-row"><input type="radio" class="pay-radio" name="paymode" value="paytm">
+          <span class="pay-label">Paytm</span>
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Paytm_logo.png" class="pay-icon" style="width:27px"></label>
+      </div>
+      <button class="pay-ok-btn" id="payConfirmBtn">Ok</button>
+    </div>
+  </div>
+
+  <!-- GPAY POPUP -->
+  <div class="popup-outer" id="popupGpay">
+    <div class="popup-inner">
+      <h4>Google Pay</h4>
+      <div class="pay-form-row"><label class="popup-label">Name :</label><input class="popup-input" type="text" placeholder="Name"></div>
+      <div class="pay-form-row"><label class="popup-label">Enter UPI ID :</label><input class="popup-input" type="text" placeholder="UPI ID"></div>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Google_Pay_Logo.svg" class="gpay-logo">
+      <button class="popup-btn" onclick="showSuccess()">Proceed</button>
+    </div>
+  </div>
+  <!-- PHONEPE POPUP -->
+  <div class="popup-outer" id="popupPhonepe">
+    <div class="popup-inner">
+      <h4>Phone Pay</h4>
+      <div class="pay-form-row"><label class="popup-label">Name :</label><input class="popup-input" type="text" placeholder="Name"></div>
+      <div class="pay-form-row"><label class="popup-label">Enter UPI ID :</label><input class="popup-input" type="text" placeholder="UPI ID"></div>
+      <img src="https://cdn.iconscout.com/icon/free/png-256/phonepe-2709167-2249156.png" class="gpay-logo" style="width:75px;">
+      <button class="popup-btn" onclick="showSuccess()">Proceed</button>
+    </div>
+  </div>
+  <!-- PAYTM POPUP -->
+  <div class="popup-outer" id="popupPaytm">
+    <div class="popup-inner">
+      <h4>Paytm</h4>
+      <div class="pay-form-row"><label class="popup-label">Name :</label><input class="popup-input" type="text" placeholder="Name"></div>
+      <div class="pay-form-row"><label class="popup-label">Enter UPI ID :</label><input class="popup-input" type="text" placeholder="UPI ID"></div>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Paytm_logo.png" class="gpay-logo" style="width:72px;">
+      <button class="popup-btn" onclick="showSuccess()">Proceed</button>
+    </div>
+  </div>
+  <!-- SUCCESS POPUP -->
+  <div class="success-popup-outer" id="successPopup">
+    <div class="success-popup-inner">Payment Success!<br>Your order has been placed.</div>
+  </div>
+  <footer class="footer-section">
+    <div class="footer-main">
+      <div class="footer-logo-col">
+        <img src="images/logo.png" alt="Logo" class="footer-logo-img">
+       <span id="airnew-txt" class="logo-text">Airnew</span>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Customer service</span>
+          <span>My Account</span>
+          <span>Checkup</span>
+          <span>FAQ</span>
+          <span>Return</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Company</span>
+          <span>About us</span>
+          <span>Blogs</span>
+          <span>Contact us</span>
+          <span>policy</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-link-col">
+          <span>Our information</span>
+          <span>Privacy</span>
+          <span>Terms & Condition</span>
+          <span>Customer Feed back</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-right-info">
+          <span>Mobile: 123-456-789</span>
+          <span>Email_Airnew@gmail.com</span>
+          <span>Address : 12,,north city-001</span>
+          <div class="footer-icons">
+            <a href="https://wa.me/123456789" target="_blank" class="footer-icon"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://facebook.com" target="_blank" class="footer-icon"><i class="fab fa-facebook"></i></a>
+            <a href="https://instagram.com" target="_blank" class="footer-icon"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 airnew. co. All rights reserved.
+    </div>
+    <div class="footer-bottom-policy">
+      <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+    </div>
+  </footer>
+  <script>
+    // Dropdown toggle logic
+    const dropTitle = document.getElementById('payDropTitle');
+    const dropArrow = document.getElementById('payDropArrow');
+    const dropOpt = document.getElementById('payOptions');
+    dropTitle.onclick = () => {
+      dropOpt.style.display = dropOpt.style.display == 'none' ? 'block' : 'none';
+      dropArrow.classList.toggle('open');
+    };
+    dropOpt.style.display = 'block';
+
+    // Show inputs based on radio
+    document.getElementById('payConfirmBtn').onclick = ()=>{
+      let sel = document.querySelector('input[name=paymode]:checked');
+      if(!sel) { alert("Select a payment mode!"); return; }
+      document.getElementById('popupGpay').style.display='none';
+      document.getElementById('popupPhonepe').style.display='none';
+      document.getElementById('popupPaytm').style.display='none';
+      if(sel.value=='gpay') document.getElementById('popupGpay').style.display='flex';
+      if(sel.value=='phonepe') document.getElementById('popupPhonepe').style.display='flex';
+      if(sel.value=='paytm') document.getElementById('popupPaytm').style.display='flex';
+    };
+
+    // Success handler
+    function showSuccess() {
+      document.getElementById('popupGpay').style.display='none';
+      document.getElementById('popupPhonepe').style.display='none';
+      document.getElementById('popupPaytm').style.display='none';
+      document.getElementById('successPopup').style.display='flex';
+      setTimeout(()=>{document.getElementById('successPopup').style.display="none";}, 2500);
+    }
+  </script>
+  <script src="js/script.js"></script>
+</body>
+</html>
